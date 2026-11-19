@@ -88,25 +88,53 @@
 
     <div class="fill-info">
         <form id="order-form">
-            <h2>Fill this information:</h2>
-            <label for="name">Name:</label>
-            <input type="text" id="name" name="name" required><br><br>
+            <div id="order-entry">
+                <h2>Fill this information:</h2>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required><br><br>
 
-            <label for="address">Address:</label>
-            <input type="text" id="address" name="address" required><br><br>
+                <label for="address">Address:</label>
+                <input type="text" id="address" name="address" required><br><br>
 
-            <label for="contact">Contact Number:</label>
-            <input type="tel" id="contact" name="contact" required><br><br>
+                <label for="contact">Contact Number:</label>
+                <input type="tel" id="contact" name="contact" required><br><br>
 
-            <fieldset class="payment-options">
-                <legend>Payment method:</legend>
-                <label><input type="radio" name="payment-method" value="digital" required> Digital payment</label>
-                <label><input type="radio" name="payment-method" value="in-person" required> Pay in person (cash)</label>
-                <p class="payment-note">This demo records your choice only; digital payments are not processed.</p>
-            </fieldset>
+                <fieldset class="payment-options">
+                    <legend>Payment method:</legend>
+                    <label><input type="radio" name="payment-method" value="digital" required> Digital payment</label>
+                    <label><input type="radio" name="payment-method" value="in-person" required> Pay in person (cash)</label>
+                    <p class="payment-note">This demo records your choice only; digital payments are not processed.</p>
+                </fieldset>
 
-            <button type="submit">Submit Order</button>
-            <p id="order-confirmation" role="status" aria-live="polite"></p>
+                <button type="submit">Submit Order</button>
+                <p id="order-confirmation" role="status" aria-live="polite"></p>
+            </div>
+            <section id="order-receipt" class="receipt" aria-labelledby="receipt-title" aria-live="polite" hidden>
+                <div class="receipt-header">
+                    <span class="receipt-check" aria-hidden="true">✓</span>
+                    <p class="receipt-eyebrow">ORDER RECEIPT</p>
+                    <h2 id="receipt-title">Thanks, <span id="receipt-customer"></span>!</h2>
+                    <p class="receipt-demo">Demo receipt — this order is not sent to the restaurant.</p>
+                </div>
+                <div class="receipt-status">
+                    <span>Order status</span>
+                    <strong>Demo only</strong>
+                </div>
+                <div class="receipt-details">
+                    <p><span>Delivery address</span><strong id="receipt-address"></strong></p>
+                    <p><span>Contact number</span><strong id="receipt-contact"></strong></p>
+                    <p><span>Payment method</span><strong id="receipt-payment"></strong></p>
+                </div>
+                <div class="receipt-items">
+                    <h3>Your items</h3>
+                    <ul id="receipt-items"></ul>
+                </div>
+                <div class="receipt-total">
+                    <span>Total</span>
+                    <strong id="receipt-total"></strong>
+                </div>
+                <button type="button" id="cancel-order" class="cancel-order-button">Cancel Order</button>
+            </section>
         </form>
     </div>
     <div class="back-link-container">

@@ -154,6 +154,134 @@ form button:hover{
     background-color: rgb(7, 75, 53);
 }
 
+.cancel-order-button{
+    width: 100%;
+    margin: 18px 0 0;
+    background-color: rgb(145, 35, 35);
+}
+
+.cancel-order-button:hover{
+    background-color: rgb(112, 24, 24);
+}
+
+.receipt{
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 24px;
+    box-sizing: border-box;
+    border-radius: 16px;
+    background: #fff;
+    color: #25332d;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.receipt[hidden]{
+    display: none;
+}
+
+.receipt-header{
+    padding-bottom: 18px;
+    border-bottom: 1px dashed #d7dfdb;
+    text-align: center;
+}
+
+.receipt-check{
+    display: grid;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto;
+    place-items: center;
+    border-radius: 50%;
+    background: #e6f4ee;
+    color: #15805b;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.receipt-eyebrow{
+    margin: 12px 0 4px;
+    color: #15805b;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.receipt-header h2{
+    margin: 4px 0 12px;
+    color: #25332d;
+}
+
+.receipt-demo{
+    margin: 0;
+    padding: 9px;
+    border-radius: 8px;
+    background: #f3f6f4;
+    color: #52615a;
+    font-size: 0.9rem;
+}
+
+.receipt-status,
+.receipt-item,
+.receipt-total{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.receipt-status{
+    margin: 16px 0;
+    padding: 12px;
+    border-radius: 10px;
+    background: #f3f6f4;
+}
+
+.receipt-status strong{
+    color: #15805b;
+}
+
+.receipt-details p{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 12px 0;
+}
+
+.receipt-details span{
+    color: #65736c;
+    font-size: 0.85rem;
+}
+
+.receipt-details strong{
+    overflow-wrap: anywhere;
+}
+
+.receipt-items{
+    margin-top: 20px;
+}
+
+.receipt-items h3{
+    margin-bottom: 8px;
+}
+
+.receipt-items ul{
+    padding: 0;
+    list-style: none;
+}
+
+.receipt-item{
+    padding: 10px 0;
+    border-bottom: 1px dashed #d7dfdb;
+}
+
+.receipt-total{
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 2px solid #25332d;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
 #order-confirmation{
     font-weight: 600;
 }

@@ -3,6 +3,17 @@ const summaryItems = document.getElementById("summary-items");
 const totalElement = document.getElementById("order-total");
 const confirmation = document.getElementById("order-confirmation");
 const orderForm = document.getElementById("order-form");
+const orderEntry = document.getElementById("order-entry");
+const orderMenu = document.querySelector(".order-menu");
+const orderSummary = document.querySelector(".order-summary");
+const receipt = document.getElementById("order-receipt");
+const cancelOrderButton = document.getElementById("cancel-order");
+const receiptCustomer = document.getElementById("receipt-customer");
+const receiptAddress = document.getElementById("receipt-address");
+const receiptContact = document.getElementById("receipt-contact");
+const receiptPayment = document.getElementById("receipt-payment");
+const receiptItems = document.getElementById("receipt-items");
+const receiptTotal = document.getElementById("receipt-total");
 const currency = new Intl.NumberFormat("en-PH", {
     style: "currency",
     currency: "PHP"
@@ -77,6 +88,43 @@ function updateOrderSummary() {
     }
 }
 
+function setOrderFormDisabled(disabled) {
+    Array.from(orderForm.elements).forEach((element) => {
+        if (element !== cancelOrderButton) {
+            element.disabled = disabled;
+        }
+    });
+    foodCards.forEach((card) => {
+        const quantityInput = card.querySelector(".quantity-input");
+        if (quantityInput) {
+            quantityInput.disabled = disabled;
+        }
+    });
+}
+
+function showReceipt(items, total, customerName, address, contact, paymentDescription) {
+    receiptCustomer.textContent = customerName;
+    receiptAddress.textContent = address;
+    receiptContact.textContent = contact;
+    receiptPayment.textContent = paymentDescription;
+    receiptTotal.textContent = currency.format(total);
+    receiptItems.replaceChildren();
+
+    items.forEach((item) => {
+        const row = document.createElement("li");
+        row.className = "receipt-item";
+
+        const description = document.createElement("span");
+        description.textContent = `${item.name} × ${item.quantity}`;
+
+        const subtotal = document.createElement("strong");
+        subtotal.textContent = currency.format(item.subtotal);
+
+        row.append(description, subtotal);
+        receiptItems.append(row);
+    });
+}
+
 if (foodCards.length > 0) {
     foodCards.forEach((card) => {
         const quantityInput = card.querySelector(".quantity-input");
@@ -100,6 +148,8 @@ if (orderForm) {
 
         const total = items.reduce((sum, item) => sum + item.subtotal, 0);
         const customerNameInput = document.getElementById("name");
+        const addressInput = document.getElementById("address");
+        const contactInput = document.getElementById("contact");
         const customerName = customerNameInput ? customerNameInput.value.trim() : "";
         const selectedPayment = orderForm.querySelector('input[name="payment-method"]:checked');
 
@@ -118,11 +168,42 @@ if (orderForm) {
         }
 
         const paymentDescription = selectedPayment.value === "digital"
-            ? "Digital payment selected (not processed in this demo)"
+            ? "Digital payment (not processed in this demo)"
             : "Pay in person with cash";
 
+        showReceipt(
+            items,
+            total,
+            customerName,
+            addressInput ? addressInput.value.trim() : "",
+            contactInput ? contactInput.value.trim() : "",
+            paymentDescription
+        );
+        orderEntry.hidden = true;
+        receipt.hidden = false;
+        orderMenu.hidden = true;
+        orderSummary.hidden = true;
+        setOrderFormDisabled(true);
+    });
+}
+
+if (cancelOrderButton && orderForm) {
+    cancelOrderButton.addEventListener("click", () => {
+        orderForm.reset();
+        foodCards.forEach((card) => {
+            const quantityInput = card.querySelector(".quantity-input");
+            if (quantityInput) {
+                quantityInput.value = "0";
+            }
+        });
+        setOrderFormDisabled(false);
+        receipt.hidden = true;
+        orderEntry.hidden = false;
+        orderMenu.hidden = false;
+        orderSummary.hidden = false;
+        updateOrderSummary();
         if (confirmation) {
-            confirmation.textContent = `Thank you, ${customerName}! Your order total is ${currency.format(total)}. Payment: ${paymentDescription}.`;
+            confirmation.textContent = "Your order has been cancelled.";
         }
     });
 }
