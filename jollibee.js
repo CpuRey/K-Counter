@@ -7,6 +7,7 @@ const orderEntry = document.getElementById("order-entry");
 const orderMenu = document.querySelector(".order-menu");
 const orderSummary = document.querySelector(".order-summary");
 const receipt = document.getElementById("order-receipt");
+const receiptTitle = document.getElementById("receipt-title");
 const cancelOrderButton = document.getElementById("cancel-order");
 const receiptCustomer = document.getElementById("receipt-customer");
 const receiptAddress = document.getElementById("receipt-address");
@@ -184,6 +185,7 @@ if (orderForm) {
         orderMenu.hidden = true;
         orderSummary.hidden = true;
         setOrderFormDisabled(true);
+        receiptTitle.focus();
     });
 }
 
@@ -204,6 +206,10 @@ if (cancelOrderButton && orderForm) {
         updateOrderSummary();
         if (confirmation) {
             confirmation.textContent = "Your order has been cancelled.";
+        }
+        const firstQuantityInput = foodCards[0] && foodCards[0].querySelector(".quantity-input");
+        if (firstQuantityInput) {
+            firstQuantityInput.focus();
         }
     });
 }

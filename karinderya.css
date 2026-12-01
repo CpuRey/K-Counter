@@ -8,6 +8,34 @@ body{
     padding: 20px;
 }
 
+.skip-link {
+    position: absolute;
+    z-index: 20;
+    top: 8px;
+    left: 8px;
+    padding: 10px 14px;
+    transform: translateY(-160%);
+    border-radius: 6px;
+    background: #17382b;
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid #111;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 2px white;
+}
+
 h1{
     background-color: rgb(255, 123, 123);
     width: fit-content;

@@ -10,6 +10,8 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#order-form">Skip to customer details</a>
+    <main id="main-content" tabindex="-1">
     <h1>Order Now:</h1>
 
     <div class="order-menu">
@@ -18,7 +20,7 @@
             <div class="jollibee-text">
                 <p>Chicken Joy: ₱87.99</p>
             </div>
-            <label for="quantity-chicken">Quantity:</label>
+            <label for="quantity-chicken">Quantity of Chicken Joy:</label>
             <input id="quantity-chicken" class="quantity-input" type="number" min="0" step="1" value="0">
         </div>
 
@@ -27,7 +29,7 @@
             <div class="jollibee-text">
                 <p>Spaghetti: ₱68.99</p>
             </div>
-            <label for="quantity-spaghetti">Quantity:</label>
+            <label for="quantity-spaghetti">Quantity of Spaghetti:</label>
             <input id="quantity-spaghetti" class="quantity-input" type="number" min="0" step="1" value="0">
         </div>
 
@@ -36,7 +38,7 @@
             <div class="jollibee-text">
                 <p>Yum Burger: ₱54.99</p>
             </div>
-            <label for="quantity-burger">Quantity:</label>
+            <label for="quantity-burger">Quantity of Yum Burger:</label>
             <input id="quantity-burger" class="quantity-input" type="number" min="0" step="1" value="0">
         </div>
 
@@ -45,7 +47,7 @@
             <div class="jollibee-text">
                 <p>Chicken Nuggets: ₱79.99</p>
             </div>
-            <label for="quantity-nuggets">Quantity:</label>
+            <label for="quantity-nuggets">Quantity of Chicken Nuggets:</label>
             <input id="quantity-nuggets" class="quantity-input" type="number" min="0" step="1" value="0">
         </div>
 
@@ -54,7 +56,7 @@
             <div class="jollibee-text">
                 <p>Fries: ₱59.99</p>
             </div>
-            <label for="quantity-fries">Quantity:</label>
+            <label for="quantity-fries">Quantity of Fries:</label>
             <input id="quantity-fries" class="quantity-input" type="number" min="0" step="1" value="0">
         </div>
     </div>
@@ -68,7 +70,7 @@
     </section>
 
     <div class="fill-info">
-        <form id="order-form">
+        <form id="order-form" tabindex="-1">
             <div id="order-entry">
                 <h2>Fill this information:</h2>
                 <label for="name">Name:</label>
@@ -94,7 +96,7 @@
                 <div class="receipt-header">
                     <span class="receipt-check" aria-hidden="true">✓</span>
                     <p class="receipt-eyebrow">ORDER RECEIPT</p>
-                    <h2 id="receipt-title">Thanks, <span id="receipt-customer"></span>!</h2>
+                    <h2 id="receipt-title" tabindex="-1">Thanks, <span id="receipt-customer"></span>!</h2>
                     <p class="receipt-demo">Demo receipt — this order is not sent to the restaurant.</p>
                 </div>
                 <div class="receipt-status">
@@ -122,6 +124,7 @@
             <a href="main.html" class="back-link">Go Back To Main Page</a>
         </div>
     </div>
+    </main>
 </body>
 
 </html>

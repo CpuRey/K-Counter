@@ -10,6 +10,8 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#order-form">Skip to customer details</a>
+    <main id="main-content" tabindex="-1">
     <h1>Order Now:</h1>
     <div class="order-menu">
         <div class="karinderya-food" data-name="Adobo" data-price="36">
@@ -17,7 +19,7 @@
             <div class="karinderya-text">
                 <p>Adobo: ₱35.99</p>
             </div>
-            <label for="quantity-adobo">Quantity:</label>
+            <label for="quantity-adobo">Quantity of Adobo:</label>
             <input id="quantity-adobo" class="quantity-input" type="number" min="0" step="1" value="0">
         </div>
         <div class="karinderya-food" data-name="Tinola" data-price="35">
@@ -25,7 +27,7 @@
             <div class="karinderya-text">
                 <p>Tinola: ₱34.99</p>
             </div>
-            <label for="quantity-tinola">Quantity:</label>
+            <label for="quantity-tinola">Quantity of Tinola:</label>
             <input id="quantity-tinola" class="quantity-input" type="number" min="0" step="1" value="0">
         </div>
         <div class="karinderya-food" data-name="Munggo" data-price="30">
@@ -33,7 +35,7 @@
             <div class="karinderya-text">
                 <p>Munggo: ₱29.99</p>
             </div>
-            <label for="quantity-munggo">Quantity:</label>
+            <label for="quantity-munggo">Quantity of Munggo:</label>
             <input id="quantity-munggo" class="quantity-input" type="number" min="0" step="1" value="0">
         </div>
         <div class="karinderya-food" data-name="Afritada" data-price="39">
@@ -41,7 +43,7 @@
             <div class="karinderya-text">
                 <p>Afritada: ₱38.99</p>
             </div>
-            <label for="quantity-afritada">Quantity:</label>
+            <label for="quantity-afritada">Quantity of Afritada:</label>
             <input id="quantity-afritada" class="quantity-input" type="number" min="0" step="1" value="0">
         </div>
         <div class="karinderya-food" data-name="Dinuguan" data-price="30">
@@ -49,7 +51,7 @@
             <div class="karinderya-text">
                 <p>Dinuguan: ₱29.99</p>
             </div>
-            <label for="quantity-dinuguan">Quantity:</label>
+            <label for="quantity-dinuguan">Quantity of Dinuguan:</label>
             <input id="quantity-dinuguan" class="quantity-input" type="number" min="0" step="1" value="0">
         </div>
         <div class="karinderya-food" data-name="Pinakbet" data-price="30">
@@ -57,7 +59,7 @@
             <div class="karinderya-text">
                 <p>Pinakbet: ₱29.99</p>
             </div>
-            <label for="quantity-pinakbet">Quantity:</label>
+            <label for="quantity-pinakbet">Quantity of Pinakbet:</label>
             <input id="quantity-pinakbet" class="quantity-input" type="number" min="0" step="1" value="0">
         </div>
         <div class="karinderya-food" data-name="Minudo" data-price="33">
@@ -65,7 +67,7 @@
             <div class="karinderya-text">
                 <p>Minudo: ₱32.99</p>
             </div>
-            <label for="quantity-minudo">Quantity:</label>
+            <label for="quantity-minudo">Quantity of Minudo:</label>
             <input id="quantity-minudo" class="quantity-input" type="number" min="0" step="1" value="0">
         </div>
         <div class="karinderya-food" data-name="Bicol Express" data-price="35">
@@ -73,7 +75,7 @@
             <div class="karinderya-text">
                 <p>Bicol Express: ₱34.99</p>
             </div>
-            <label for="quantity-bicol-express">Quantity:</label>
+            <label for="quantity-bicol-express">Quantity of Bicol Express:</label>
             <input id="quantity-bicol-express" class="quantity-input" type="number" min="0" step="1" value="0">
         </div>
     </div>
@@ -87,7 +89,7 @@
     </section>
 
     <div class="fill-info">
-        <form id="order-form">
+        <form id="order-form" tabindex="-1">
             <div id="order-entry">
                 <h2>Fill this information:</h2>
                 <label for="name">Name:</label>
@@ -113,7 +115,7 @@
                 <div class="receipt-header">
                     <span class="receipt-check" aria-hidden="true">✓</span>
                     <p class="receipt-eyebrow">ORDER RECEIPT</p>
-                    <h2 id="receipt-title">Thanks, <span id="receipt-customer"></span>!</h2>
+                    <h2 id="receipt-title" tabindex="-1">Thanks, <span id="receipt-customer"></span>!</h2>
                     <p class="receipt-demo">Demo receipt — this order is not sent to the restaurant.</p>
                 </div>
                 <div class="receipt-status">
@@ -140,6 +142,7 @@
     <div class="back-link-container">
         <a href="main.html" class="back-link">Go Back To Main Page</a>
     </div>
+    </main>
 </body>
 
 </html>
